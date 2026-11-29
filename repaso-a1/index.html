@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F9F9FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<title>Repaso de gramática</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap">
+<link rel="stylesheet" href="../material.css">
+<style>
+/* Colores de caso: Nominativ = secondary, Akkusativ = primary, Dativ = tertiary. */
+.c-akk{--c:var(--md-primary);--on-c:var(--md-on-primary);--cc:var(--md-primary-container);--on-cc:var(--md-on-primary-container)}
+.c-dat{--c:var(--md-tertiary);--on-c:var(--md-on-tertiary);--cc:var(--md-tertiary-container);--on-cc:var(--md-on-tertiary-container)}
+.c-nom{--c:var(--md-secondary);--on-c:var(--md-on-secondary);--cc:var(--md-secondary-container);--on-cc:var(--md-on-secondary-container)}
+.view{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.center{text-align:center}
+.badge{display:inline-block;align-self:flex-start;padding:0 10px;border-radius:999px;background:var(--c);color:var(--on-c);font:500 12px/20px var(--md-font);letter-spacing:.5px}
+.tint{background:var(--cc);color:var(--on-cc);display:flex;flex-direction:column;gap:8px}
+.pair{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec h3{margin-top:4px}
+.sec ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.formula{font:500 20px/28px var(--md-font);letter-spacing:0;overflow-wrap:anywhere}
+.formula b{color:var(--md-primary)}
+.formula i{font-style:normal;color:var(--md-tertiary);font-weight:500}
+.scroll{overflow-x:auto}
+table.ptab{width:100%;border-collapse:collapse;font:400 15px/22px var(--md-font)}
+.ptab th{padding:8px 6px;text-align:left;font:500 12px/16px var(--md-font);letter-spacing:.3px;text-transform:uppercase;color:var(--md-on-surface-variant);white-space:nowrap}
+.ptab td{padding:9px 6px;border-top:1px solid var(--md-outline-variant);overflow-wrap:anywhere}
+.ptab td:first-child,.ptab th:first-child{padding-left:0}
+.ptab td:last-child,.ptab th:last-child{padding-right:0}
+.ptab td.nom{color:var(--md-on-surface);font-weight:500}
+.ptab td.akk{color:var(--md-primary);font-weight:500}
+.ptab td.dat{color:var(--md-tertiary);font-weight:500}
+.akk{color:var(--md-primary);font-weight:500}
+.dat{color:var(--md-tertiary);font-weight:500}
+.ptab td.b{font-weight:500}
+.ptab td.es,.ptab td.wrap{white-space:normal;color:var(--md-on-surface-variant)}
+.ptab td.wrap{color:inherit}
+
+/* Temas */
+.topic{display:flex;flex-direction:column;gap:12px}
+.topic .md-card-row{align-items:flex-start}
+.topic .md-progress{margin-top:2px}
+.topic .prog{display:flex;justify-content:space-between;color:var(--md-on-surface-variant)}
+.lead{margin:4px 0 4px}
+
+/* Practicar */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{display:flex;flex-direction:column;padding:12px 16px}
+.stat .t-label-m{color:var(--md-on-surface-variant)}
+.stat b{font:400 24px/32px var(--md-font);font-variant-numeric:tabular-nums}
+.quiz{display:flex;flex-direction:column;gap:16px}
+.qtop{display:flex;gap:8px;flex-wrap:wrap}
+.sentence{text-align:center;font:400 26px/38px var(--md-font);letter-spacing:0;overflow-wrap:anywhere}
+.question{text-align:center;font:400 24px/34px var(--md-font);letter-spacing:0;overflow-wrap:anywhere}
+.slot{display:inline-block;min-width:3.2ch;padding:0 8px;border-bottom:3px solid var(--md-outline);color:var(--md-on-surface-variant);text-align:center}
+.slot.filled{border-color:var(--md-primary);color:var(--md-primary);font-weight:500}
+.prompt{text-align:center;color:var(--md-on-surface-variant)}
+.picks{display:grid;gap:12px;grid-template-columns:repeat(var(--n,2),1fr)}
+.pick{position:relative;overflow:hidden;min-height:68px;padding:8px;border:2px solid var(--md-outline);border-radius:16px;background:transparent;color:var(--md-on-surface);font:500 22px/30px var(--md-font);letter-spacing:0;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.picks.n3 .pick{font-size:17px}
+.pick::before{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .15s}
+.pick:hover:not(:disabled)::before{opacity:.08}
+.pick:disabled{cursor:default}
+.pick.ok{border-color:transparent;background:var(--md-success-container);color:var(--md-on-success-container)}
+.pick.bad{border-color:transparent;background:var(--md-error-container);color:var(--md-on-error-container)}
+.pick:disabled:not(.ok):not(.bad){opacity:.38}
+.fbk{display:flex;flex-direction:column;gap:8px}
+.fbk h3{display:flex;align-items:center;gap:8px;font:500 16px/24px var(--md-font);letter-spacing:.15px}
+.ctl{display:flex;flex-direction:column;gap:8px}
+.ctl>.t-label-m{color:var(--md-on-surface-variant);text-transform:uppercase}
+@media (max-width:380px){.sentence{font-size:22px;line-height:32px}.pick{font-size:18px}.picks.n3 .pick{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="md-top">
+  <div class="md-top-in has-action">
+    <a class="md-icon-btn" href="../" aria-label="Todas las herramientas"><span class="md-icon" aria-hidden="true">arrow_back</span></a>
+    <h1>Repaso de gramática</h1>
+    <a class="md-icon-btn" href="../atribuciones/" aria-label="Atribuciones" title="Atribuciones"><span class="md-icon" aria-hidden="true">info</span></a>
+  </div>
+</header>
+
+<main class="md-main"><div class="view" id="view"></div></main>
+
+<nav class="md-nav" role="tablist" aria-label="Secciones">
+  <div class="md-nav-in">
+    <button class="md-nav-item" role="tab" data-tab="topics" aria-selected="true"><span class="md-nav-ind"><span class="md-icon" aria-hidden="true">menu_book</span></span><span>Temas</span></button>
+    <button class="md-nav-item" role="tab" data-tab="practice" aria-selected="false"><span class="md-nav-ind"><span class="md-icon" aria-hidden="true">quiz</span></span><span>Practicar</span></button>
+  </div>
+</nav>
+<div class="md-snack" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Utilidades ---------- */
+const view = document.getElementById('view');
+const store = {
+  get: function () { try { return JSON.parse(localStorage.getItem('rep.v1')) || {}; } catch (e) { return {}; } },
+  set: function (o) { try { localStorage.setItem('rep.v1', JSON.stringify(o)); } catch (e) {} }
+};
+const saved = store.get();
+const S = {
+  tab:'topics', topic:null, filter:'all',
+  best:saved.best | 0, box:saved.box || {},
+  streak:0, total:0, correct:0,
+  q:null, answered:null, queue:[], recent:[]
+};
+const persist = function () { store.set({best:S.best, box:S.box}); };
+const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+const ic = function (n, f) { return '<span class="md-icon' + (f ? ' fill' : '') + '" aria-hidden="true">' + n + '</span>'; };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+const chip = function (label, pressed, attrs) { return '<button class="md-chip" aria-pressed="' + pressed + '" ' + attrs + '>' + ic('check') + label + '</button>'; };
+
+const hasSpeech = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+let toastT = null;
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2800);
+}
+function speak(text) {
+  try {
+    if (!hasSpeech) { toast('Este navegador no tiene voz sintética.'); return; }
+    const voices = speechSynthesis.getVoices() || [];
+    const v = voices.find(function (x) { return x.lang && x.lang.toLowerCase().indexOf('de') === 0; });
+    if (voices.length && !v) { toast('No hay una voz en alemán instalada en este dispositivo.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = 0.85; if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { toast('No se pudo reproducir el audio.'); }
+}
+const speakBtn = function (text) {
+  return hasSpeech ? '<button class="md-btn tonal has-icon" data-say="' + esc(text) + '">' + ic('volume_up') + 'Escuchar</button>' : '';
+};
+
+/* tbl(cabeceras, filas, clases por columna): tabla compacta; el texto de las celdas es HTML propio. */
+function tbl(head, rows, cls) {
+  return '<div class="scroll"><table class="ptab"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') +
+    '</tr></thead><tbody>' + rows.map(function (r) {
+      return '<tr>' + r.map(function (c, i) { return '<td' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + c + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>';
+}
+const tint = function (c, badge, text) {
+  return '<div class="md-card tint c-' + c + '"><span class="badge">' + badge + '</span><p class="t-body-m">' + text + '</p></div>';
+};
+const sec = function (title, inner) { return '<section class="md-card outlined sec"><h2 class="t-title-l">' + title + '</h2>' + inner + '</section>'; };
+
+/* ---------- Contenido de los temas ---------- */
+const TOPICS = [
+{id:'perf', icon:'history', name:'Perfekt', sub:'Pasado con haben o sein y el Partizip II', html:function () {
+  return sec('Cómo se forma',
+    '<p class="formula">Ich <b>habe</b> gestern Fußball <i>gespielt</i>.</p>' +
+    '<p class="t-body-m">El auxiliar (<b>haben</b> o <b>sein</b>) va conjugado en la segunda posición. El <b>Partizip II</b> va al final de la frase.</p>' +
+    '<ul class="t-body-m">' +
+      '<li><b>Regulares:</b> ge- + raíz + -t → <i>machen → gemacht</i>. Si la raíz acaba en -t o -d se añade -et: <i>arbeiten → gearbeitet</i>.</li>' +
+      '<li><b>Irregulares:</b> ge- + raíz (a veces cambia) + -en → <i>trinken → getrunken</i>, <i>gehen → gegangen</i>. Hay que aprenderlos.</li>' +
+      '<li><b>Separables:</b> el ge- va en medio → <i>einkaufen → eingekauft</i>, <i>aufstehen → aufgestanden</i>.</li>' +
+      '<li><b>Inseparables (be-, ver-, er-, ent-, zer-, ge-) y verbos en -ieren:</b> sin ge- → <i>besuchen → besucht</i>, <i>verstehen → verstanden</i>, <i>telefonieren → telefoniert</i>.</li>' +
+    '</ul>' +
+    '<h3 class="t-title-s">¿haben o sein?</h3>' +
+    '<p class="t-body-m">La mayoría de los verbos usa <b>haben</b>. Usan <b>sein</b> los verbos de movimiento hacia un lugar (<i>gehen, fahren, kommen, fliegen, ankommen</i>), los de cambio de estado (<i>aufstehen, einschlafen, werden</i>) y además <i>sein</i> y <i>bleiben</i>.</p>') +
+  sec('Conjugación del auxiliar',
+    tbl(['', 'haben', 'sein'], [
+      ['ich','habe','bin'],['du','hast','bist'],['er · sie · es','hat','ist'],['wir','haben','sind'],['ihr','habt','seid'],['sie · Sie','haben','sind']
+    ], ['b','','']) ) +
+  sec('Participios frecuentes',
+    tbl(['Infinitiv', 'Perfekt (ich)', 'Español'], [
+      ['machen','habe gemacht','hacer'],['lernen','habe gelernt','aprender'],['spielen','habe gespielt','jugar'],['arbeiten','habe gearbeitet','trabajar'],
+      ['kaufen','habe gekauft','comprar'],['wohnen','habe gewohnt','vivir'],['essen','habe gegessen','comer'],['trinken','habe getrunken','tomar'],
+      ['sehen','habe gesehen','ver'],['lesen','habe gelesen','leer'],['schreiben','habe geschrieben','escribir'],['nehmen','habe genommen','tomar, coger'],
+      ['schlafen','habe geschlafen','dormir'],['helfen','habe geholfen','ayudar'],['finden','habe gefunden','encontrar'],['sprechen','habe gesprochen','hablar'],
+      ['einkaufen','habe eingekauft','hacer compras'],['anrufen','habe angerufen','llamar'],['besuchen','habe besucht','visitar'],['verstehen','habe verstanden','entender'],
+      ['telefonieren','habe telefoniert','hablar por teléfono'],
+      ['gehen','<b>bin</b> gegangen','ir'],['fahren','<b>bin</b> gefahren','ir en vehículo'],['kommen','<b>bin</b> gekommen','venir'],['fliegen','<b>bin</b> geflogen','volar'],
+      ['bleiben','<b>bin</b> geblieben','quedarse'],['aufstehen','<b>bin</b> aufgestanden','levantarse'],['ankommen','<b>bin</b> angekommen','llegar'],['sein','<b>bin</b> gewesen','ser, estar']
+    ], ['','b','es']));
+}},
+
+{id:'decl', icon:'format_list_numbered', name:'Nominativ, Akkusativ, Dativ', sub:'Los artículos en cada caso', html:function () {
+  return '<div class="pair">' +
+    tint('nom','Nominativ','<b>¿Wer? ¿Was?</b> Es el sujeto y lo que va después de «sein».') +
+    tint('akk','Akkusativ','<b>¿Wen? ¿Was?</b> Es el objeto directo. Va tras «für, durch, gegen, ohne, um».') +
+    tint('dat','Dativ','<b>¿Wem?</b> Es quien recibe. Va tras «mit, nach, bei, seit, von, zu, aus».') + '</div>' +
+  sec('Artículo definido (der · die · das)',
+    tbl(['Caso','Masc.','Fem.','Neut.','Plur.'], [
+      ['Nominativ','der','die','das','die'],['Akkusativ','den','die','das','die'],['Dativ','dem','der','dem','den']
+    ], ['b','','','',''])) +
+  sec('Artículo indefinido, kein y mein',
+    tbl(['Caso','Masc.','Fem.','Neut.','Plur.'], [
+      ['Nominativ','ein · kein','eine · keine','ein · kein','— · keine'],
+      ['Akkusativ','einen · keinen','eine · keine','ein · kein','— · keine'],
+      ['Dativ','einem · keinem','einer · keiner','einem · keinem','— · keinen']
+    ], ['b','','','','']) +
+    '<p class="t-body-m">mein, dein, sein, ihr, unser y euer se declinan igual que <b>kein</b> (mein → meinen → meinem).</p>') +
+  sec('Lo esencial',
+    '<ul class="t-body-m">' +
+      '<li>Entre Nominativ y Akkusativ <b>solo cambia el masculino</b>: der → den, ein → einen, mein → meinen.</li>' +
+      '<li>En <b>Dativ</b> cambian todos: dem (masc. y neutro), der (femenino), den (plural).</li>' +
+      '<li>En Dativ plural el sustantivo añade <b>-n</b>: <i>mit den Kindern</i>.</li>' +
+      '<li>Con dos objetos, quien recibe va en Dativ y lo que se da en Akkusativ: <i>Ich gebe <b>der Frau</b> <b>das Buch</b>.</i></li>' +
+    '</ul>');
+}},
+
+{id:'pron', icon:'person', name:'Personalpronomen', sub:'ich · mich · mir y compañía', html:function () {
+  return sec('Pronombres personales en tres casos',
+    tbl(['Persona','Nominativ','Akkusativ','Dativ'], [
+      ['ich (yo)','ich','mich','mir'],['du (tú)','du','dich','dir'],['er (él)','er','ihn','ihm'],['sie (ella)','sie','sie','ihr'],['es (neutro)','es','es','ihm'],
+      ['wir (nosotros)','wir','uns','uns'],['ihr (ustedes, informal)','ihr','euch','euch'],['sie (ellos/ellas)','sie','sie','ihnen'],['Sie (usted/ustedes)','Sie','Sie','Ihnen']
+    ], ['b','nom','akk','dat'])) +
+  sec('Cómo elegir',
+    '<ul class="t-body-m">' +
+      '<li>El <b>sujeto</b> va en Nominativ: <i>Er</i> kommt.</li>' +
+      '<li>El objeto directo va en <b>Akkusativ</b>: <i>Ich sehe ihn.</i> (sehen, kennen, brauchen, besuchen, anrufen…)</li>' +
+      '<li>Quien recibe va en <b>Dativ</b>: <i>Ich helfe ihm.</i> (helfen, danken, gehören, gefallen, schmecken, antworten…)</li>' +
+      '<li>Con <b>wir, ihr</b> y <b>Sie</b>, el Akkusativ y el Dativ solo cambian en uns/euch. Con <b>sie</b> (ella o ellos) el Akkusativ es igual al Nominativ.</li>' +
+      '<li>Después de preposición se usa el caso de la preposición: <i>mit mir</i> (Dativ), <i>für dich</i> (Akkusativ).</li>' +
+    '</ul>');
+}},
+
+{id:'pakdat', icon:'compare_arrows', name:'Präpositionen: Akkusativ und Dativ', sub:'Las que siempre piden un caso', html:function () {
+  return '<div class="pair">' +
+    tint('akk','Siempre Akkusativ','<b>durch · für · gegen · ohne · um</b><br>Truco: la sigla «DOGFU» (durch, ohne, gegen, für, um).') +
+    tint('dat','Siempre Dativ','<b>aus · bei · mit · nach · seit · von · zu</b><br>Además: <b>gegenüber · außer · ab</b>.') + '</div>' +
+  sec('Ejemplos',
+    tbl(['Preposición','Ejemplo','Español'], [
+      ['<span class="akk">durch</span>','Wir gehen <b>durch den</b> Park.','Caminamos por el parque.'],
+      ['<span class="akk">für</span>','Das Geschenk ist <b>für meine</b> Mutter.','El regalo es para mi mamá.'],
+      ['<span class="akk">gegen</span>','Er ist <b>gegen den</b> Plan.','Él está en contra del plan.'],
+      ['<span class="akk">ohne</span>','Ich komme <b>ohne meinen</b> Bruder.','Voy sin mi hermano.'],
+      ['<span class="akk">um</span>','Die Bank ist <b>um die</b> Ecke.','El banco está a la vuelta.'],
+      ['<span class="dat">aus</span>','Sie kommt <b>aus der</b> Schule.','Ella sale de la escuela.'],
+      ['<span class="dat">bei</span>','Ich wohne <b>bei meinen</b> Eltern.','Vivo con mis padres.'],
+      ['<span class="dat">mit</span>','Wir fahren <b>mit dem</b> Bus.','Vamos en bus.'],
+      ['<span class="dat">nach</span>','<b>Nach dem</b> Essen gehen wir spazieren.','Después de comer salimos a caminar.'],
+      ['<span class="dat">seit</span>','Ich wohne <b>seit einem</b> Jahr hier.','Vivo aquí desde hace un año.'],
+      ['<span class="dat">von</span>','Der Brief ist <b>von meiner</b> Freundin.','La carta es de mi amiga.'],
+      ['<span class="dat">zu</span>','Ich gehe <b>zu dem</b> Arzt.','Voy donde el médico.']
+    ], ['b','wrap','es'])) +
+  sec('Contracciones',
+    '<p class="t-body-m">Con el artículo se funden: <b>zu + dem = zum</b>, <b>zu + der = zur</b>, <b>bei + dem = beim</b>, <b>von + dem = vom</b>, <b>in + dem = im</b>, <b>an + dem = am</b>.</p>' +
+    '<p class="t-body-m">Ejemplo: <i>Ich gehe zum Arzt. Er ist beim Arzt. Ich komme vom Arzt.</i></p>');
+}},
+
+{id:'lok', icon:'place', name:'Lokale Präpositionen', sub:'Wo, wohin y woher', html:function () {
+  return sec('Las tres preguntas',
+    tbl(['Pregunta','Preposición','Ejemplo'], [
+      ['<b>Wo?</b> (dónde)','in, an, auf… + <span class="dat">Dativ</span>','Ich bin <b>in der</b> Küche.'],
+      ['<b>Wohin?</b> (a dónde)','in, an, auf… + <span class="akk">Akkusativ</span>','Ich gehe <b>in die</b> Küche.'],
+      ['<b>Woher?</b> (de dónde)','aus, von + Dativ','Ich komme <b>aus der</b> Schule.']
+    ], ['wrap','wrap','wrap'])) +
+  sec('Preposiciones de cambio (Wechselpräpositionen)',
+    '<p class="t-body-m">Sin movimiento (<b>wo?</b>) llevan Dativ. Con movimiento hacia un destino (<b>wohin?</b>) llevan Akkusativ.</p>' +
+    tbl(['Preposición','Significado','Ejemplo (wo?)'], [
+      ['in','dentro de, en','Wir sind <b>in der</b> Küche.'],['an','junto a, en (pared, borde)','Das Bild hängt <b>an der</b> Wand.'],
+      ['auf','sobre (con contacto)','Das Buch liegt <b>auf dem</b> Tisch.'],['über','por encima de','Die Lampe hängt <b>über dem</b> Tisch.'],
+      ['unter','debajo de','Die Katze schläft <b>unter dem</b> Bett.'],['vor','delante de','Das Auto steht <b>vor dem</b> Haus.'],
+      ['hinter','detrás de','Er steht <b>hinter dem</b> Schrank.'],['neben','al lado de','Er sitzt <b>neben der</b> Frau.'],
+      ['zwischen','entre','Die Bank ist <b>zwischen dem</b> Café und dem Kino.']
+    ], ['b','es','wrap']) +
+    '<p class="t-body-m">Con movimiento: <i>Ich lege das Buch <b>auf den</b> Tisch.</i> · <i>Ich hänge das Bild <b>an die</b> Wand.</i></p>') +
+  sec('Ciudades, países y personas',
+    '<ul class="t-body-m">' +
+      '<li><b>nach</b> + ciudad o país sin artículo: <i>Ich fahre nach Berlin / nach Kolumbien.</i></li>' +
+      '<li><b>in</b> + país con artículo: <i>Ich fahre in die Schweiz.</i> (wohin → Akkusativ)</li>' +
+      '<li><b>zu</b> + persona o institución: <i>Ich gehe zu meiner Freundin / zum Arzt.</i></li>' +
+      '<li><b>aus</b> = origen: <i>Ich komme aus Kolumbien.</i></li>' +
+      '<li>Expresiones fijas: <b>zu Hause</b> (en casa, dónde) y <b>nach Hause</b> (a casa, a dónde).</li>' +
+    '</ul>');
+}},
+
+{id:'temp', icon:'event', name:'Temporale Präpositionen', sub:'am, um, im, seit, vor, in, nach…', html:function () {
+  return sec('Cuándo uso cada una',
+    tbl(['Preposición','Para…','Ejemplo'], [
+      ['<b>am</b>','días y partes del día, fin de semana','am Montag, am Morgen, am Abend, am Wochenende'],
+      ['<b>um</b>','hora exacta','um 7 Uhr, um halb acht'],
+      ['<b>im</b>','meses y estaciones','im Juli, im Sommer'],
+      ['<b>von … bis</b>','de … hasta','von Montag bis Freitag'],
+      ['<b>bis</b>','hasta','Ich warte bis 5 Uhr.'],
+      ['<b>ab</b>','a partir de','ab 9 Uhr, ab Montag'],
+      ['<b>seit</b> + Dativ','desde hace (sigue hasta ahora)','Ich lerne seit zwei Monaten Deutsch.'],
+      ['<b>vor</b> + Dativ','hace (pasado terminado)','Vor einem Jahr habe ich in Berlin gewohnt.'],
+      ['<b>in</b> + Dativ','dentro de (futuro)','Der Zug fährt in zehn Minuten ab.'],
+      ['<b>nach</b> + Dativ','después de','Nach dem Unterricht trinke ich Kaffee.']
+    ], ['','wrap','wrap'])) +
+  sec('Para no confundirse',
+    '<ul class="t-body-m">' +
+      '<li><b>seit</b> mira hacia el pasado y la acción continúa. <b>vor</b> habla de algo que ya terminó. <b>in</b> habla del futuro.</li>' +
+      '<li>seit, vor, in y nach piden <b>Dativ</b>: <i>seit einem Jahr, vor einer Woche, in einem Monat, nach der Arbeit</i>.</li>' +
+      '<li>Excepción: <i>in der Nacht</i> (de noche), pero <i>am Morgen, am Abend</i>.</li>' +
+    '</ul>');
+}},
+
+{id:'komp', icon:'trending_up', name:'Komparativ und Superlativ', sub:'schnell, schneller, am schnellsten', html:function () {
+  return sec('Formación',
+    '<ul class="t-body-m">' +
+      '<li><b>Komparativ:</b> adjetivo + <b>-er</b> → <i>schnell → schneller</i>. Comparar: <b>als</b> → <i>Er ist schneller <b>als</b> ich.</i></li>' +
+      '<li><b>Igualdad:</b> <b>so … wie</b> → <i>Er ist <b>so</b> groß <b>wie</b> sein Vater.</i></li>' +
+      '<li><b>Superlativ:</b> <b>am</b> + adjetivo + <b>-sten</b> → <i>Er ist am schnellsten.</i></li>' +
+      '<li>Antes de un sustantivo: <i>der schnellste Zug, das teuerste Auto, die jüngste Schülerin.</i></li>' +
+      '<li>Muchos adjetivos cortos añaden <b>Umlaut</b> (a → ä, o → ö, u → ü): <i>alt → älter, groß → größer, jung → jünger</i>.</li>' +
+      '<li>Si acaban en -d, -t, -s, -z, -sch o -ß, el superlativo lleva <b>-esten</b>: <i>am ältesten, am interessantesten</i>.</li>' +
+    '</ul>') +
+  sec('Formas frecuentes',
+    tbl(['Grundform','Komparativ','Superlativ'], [
+      ['schnell','schneller','am schnellsten'],['klein','kleiner','am kleinsten'],['teuer','teurer','am teuersten'],['interessant','interessanter','am interessantesten'],
+      ['alt','älter','am ältesten'],['jung','jünger','am jüngsten'],['groß','größer','am größten'],['warm','wärmer','am wärmsten'],['lang','länger','am längsten'],
+      ['gut','<b>besser</b>','<b>am besten</b>'],['viel','<b>mehr</b>','<b>am meisten</b>'],['gern','<b>lieber</b>','<b>am liebsten</b>'],['hoch','<b>höher</b>','<b>am höchsten</b>'],['nah','<b>näher</b>','<b>am nächsten</b>']
+    ], ['b','','']) +
+    '<p class="t-body-m">Las últimas cinco filas son irregulares.</p>');
+}},
+
+{id:'mod', icon:'bolt', name:'Modalverben', sub:'können, müssen, wollen, dürfen, sollen, möchten', html:function () {
+  return sec('Conjugación (presente)',
+    tbl(['','können','müssen','wollen','dürfen','sollen','möchten'], [
+      ['ich','kann','muss','will','darf','soll','möchte'],
+      ['du','kannst','musst','willst','darfst','sollst','möchtest'],
+      ['er · sie · es','kann','muss','will','darf','soll','möchte'],
+      ['wir','können','müssen','wollen','dürfen','sollen','möchten'],
+      ['ihr','könnt','müsst','wollt','dürft','sollt','möchtet'],
+      ['sie · Sie','können','müssen','wollen','dürfen','sollen','möchten']
+    ], ['b','','','','','','']) +
+    '<p class="t-body-m">En <b>ich</b> y <b>er/sie/es</b> la forma es igual y no lleva -t.</p>') +
+  sec('Significado',
+    tbl(['Verbo','Idea','Ejemplo'], [
+      ['können','poder, saber hacer','Ich <b>kann</b> gut schwimmen.'],
+      ['müssen','tener que','Wir <b>müssen</b> früh aufstehen.'],
+      ['wollen','querer','Er <b>will</b> Arzt werden.'],
+      ['dürfen','tener permiso','Hier <b>darf</b> man nicht parken.'],
+      ['sollen','deber (consejo, orden de otro)','Du <b>sollst</b> mehr Wasser trinken.'],
+      ['möchten','querer (cortés)','Ich <b>möchte</b> einen Kaffee.']
+    ], ['b','es','wrap']) +
+    '<p class="t-body-m"><b>nicht dürfen</b> = está prohibido. <b>nicht müssen</b> = no hace falta.</p>') +
+  sec('Orden de la frase',
+    '<p class="formula">Ich <b>muss</b> heute Abend <i>arbeiten</i>.</p>' +
+    '<p class="t-body-m">El modal va conjugado en la <b>segunda posición</b>. El otro verbo va al final, en <b>infinitivo</b>.</p>' +
+    '<p class="t-body-m">Pregunta: <i><b>Kannst</b> du mir <i>helfen</i>?</i> (el modal va primero)</p>');
+}}
+];
+const TOPIC = {}; TOPICS.forEach(function (t) { TOPIC[t.id] = t; });
+
+/* ---------- Ejercicios ----------
+   [tema, frase con ___ (o pregunta), respuesta, [distractores], por qué, español] */
+const RAW = [
+/* Perfekt */
+['perf','Ich ___ gestern Fußball gespielt.','habe',['bin','hat'],'La mayoría de los verbos usa haben. Con «ich» → habe.','Ayer jugué fútbol.'],
+['perf','Wir ___ nach Berlin gefahren.','sind',['haben','seid'],'«fahren» indica movimiento → sein. Con «wir» → sind.','Fuimos en carro a Berlín.'],
+['perf','Er hat gestern lange ___.','geschlafen',['geschlaft','schlafen'],'«schlafen» es irregular: ge-schlaf-en.','Ayer durmió mucho.'],
+['perf','Sie hat Deutsch ___.','gelernt',['gelernen','gelernte'],'«lernen» es regular: ge- + raíz + -t.','Ella aprendió alemán.'],
+['perf','Ich habe einen Kaffee ___.','getrunken',['getrinkt','getrank'],'«trinken» es irregular: ge-trunk-en.','Tomé un café.'],
+['perf','Am Sonntag bin ich spät ___.','aufgestanden',['aufgestehen','geaufstanden'],'Verbo separable: el ge- va en medio (auf-ge-standen). Cambia de estado → sein.','El domingo me levanté tarde.'],
+['perf','Wir haben im Supermarkt ___.','eingekauft',['geeinkauft','einkauft'],'Verbo separable: ein-ge-kauft.','Hicimos compras en el supermercado.'],
+['perf','Hast du deine Mutter ___?','angerufen',['geanrufen','angerufet'],'«anrufen» es separable e irregular: an-ge-rufen.','¿Llamaste a tu mamá?'],
+['perf','Ich habe das Museum ___.','besucht',['gebesucht','besuchen'],'Los verbos con be- no añaden ge-: besucht.','Visité el museo.'],
+['perf','Der Zug ___ um acht Uhr angekommen.','ist',['hat','bin'],'«ankommen» indica movimiento → sein. Con «er/es» → ist.','El tren llegó a las ocho.'],
+['perf','Ihr ___ gestern zu Hause geblieben.','seid',['habt','sind'],'«bleiben» usa sein. Con «ihr» → seid.','Ayer se quedaron en casa.'],
+['perf','Wir haben Pizza ___.','gegessen',['geessen','gegesst'],'«essen» es irregular: ge-gess-en.','Comimos pizza.'],
+['perf','Wo ___ du gestern gewesen?','bist',['hast','bin'],'El Perfekt de «sein» se forma con sein: du bist gewesen.','¿Dónde estuviste ayer?'],
+['perf','Letztes Jahr sind wir nach Spanien ___.','geflogen',['geflogt','fliegen'],'«fliegen» es irregular: ge-flog-en.','El año pasado volamos a España.'],
+['perf','Du hast mich nicht ___.','verstanden',['geverstanden','verstehen'],'«verstehen» empieza con ver-: no lleva ge-.','No me entendiste.'],
+['perf','Wir haben gestern lange ___.','telefoniert',['getelefoniert','telefonieren'],'Los verbos en -ieren no llevan ge-.','Ayer hablamos mucho por teléfono.'],
+['perf','Sie ___ ihr Handy verloren.','hat',['ist','habe'],'«verlieren» usa haben. Con «sie» (ella) → hat.','Ella perdió su celular.'],
+['perf','Ich habe viel ___.','gearbeitet',['gearbeit','gearbeitt'],'La raíz acaba en -t, así que se añade -et: ge-arbeit-et.','Trabajé mucho.'],
+['perf','Was hast du am Wochenende ___?','gemacht',['gemachen','gemachtet'],'«machen» es regular: ge-mach-t. El participio va al final.','¿Qué hiciste el fin de semana?'],
+['perf','Er ist nach Hause ___.','gegangen',['gegeht','gegangt'],'«gehen» es irregular y usa sein: ist gegangen.','Él se fue a casa.'],
+['perf','Wir haben einen Film ___.','gesehen',['gesiehen','geseht'],'«sehen» es irregular: ge-seh-en.','Vimos una película.'],
+['perf','Sie hat mir ein Buch ___.','geschenkt',['geschenken','schenkt'],'«schenken» es regular: ge-schenk-t.','Ella me regaló un libro.'],
+['perf','Gestern ___ ich ins Kino gegangen.','bin',['habe','ist'],'Con «Gestern» al inicio, el auxiliar sigue en 2.ª posición. «gehen» → sein.','Ayer fui al cine.'],
+
+/* Nominativ, Akkusativ, Dativ */
+['decl','___ Mann arbeitet hier.','Der',['Den','Dem'],'Es el sujeto → Nominativ. Masculino: der.','El hombre trabaja aquí.'],
+['decl','___ Kind spielt im Garten.','Das',['Dem','Den'],'Es el sujeto → Nominativ. Neutro: das.','El niño juega en el jardín.'],
+['decl','Ich sehe ___ Mann.','den',['der','dem'],'«sehen» lleva Akkusativ. El masculino cambia: der → den.','Veo al hombre.'],
+['decl','Ich helfe ___ Mann.','dem',['der','den'],'«helfen» lleva Dativ. Masculino: der → dem.','Ayudo al hombre.'],
+['decl','Sie liest ___ Zeitung.','die',['der','dem'],'Objeto directo → Akkusativ. El femenino no cambia: die.','Ella lee el periódico.'],
+['decl','Ich schreibe ___ Mutter eine E-Mail.','meiner',['meine','meinen'],'A quién le escribes → Dativ. Femenino: meine → meiner.','Le escribo un correo a mi mamá.'],
+['decl','Er hat ___ Hund.','einen',['ein','einem'],'«haben» lleva Akkusativ. El masculino cambia: ein → einen.','Él tiene un perro.'],
+['decl','Das ist ___ Lampe.','eine',['einer','einen'],'Después de «sein» → Nominativ. Femenino: eine.','Esto es una lámpara.'],
+['decl','Wir fahren mit ___ Bus.','dem',['den','der'],'«mit» siempre lleva Dativ. Masculino: dem.','Vamos en bus.'],
+['decl','Ich kaufe ___ Tisch.','einen',['ein','einem'],'Objeto directo → Akkusativ. El masculino cambia: ein → einen.','Compro una mesa.'],
+['decl','Das Buch gehört ___ Kind.','dem',['das','den'],'«gehören» lleva Dativ. Neutro: dem.','El libro es del niño.'],
+['decl','Ich habe ___ Zeit.','keine',['keiner','keinen'],'«haben» lleva Akkusativ. Femenino: keine (no cambia).','No tengo tiempo.'],
+['decl','Ich besuche ___ Bruder.','meinen',['mein','meinem'],'«besuchen» lleva Akkusativ. Masculino: mein → meinen.','Visito a mi hermano.'],
+['decl','Ich wohne bei ___ Eltern.','meinen',['meine','meiner'],'«bei» siempre lleva Dativ. Plural: meinen.','Vivo con mis padres.'],
+['decl','Ich gebe ___ Frau das Buch.','der',['die','den'],'Quien recibe → Dativ. Femenino: die → der.','Le doy el libro a la mujer.'],
+['decl','Wir haben ___ Auto.','kein',['keinen','keinem'],'«haben» lleva Akkusativ. El neutro no cambia: kein.','No tenemos carro.'],
+['decl','Das Geschenk ist für ___ Lehrer.','den',['dem','der'],'«für» siempre lleva Akkusativ. Masculino: den.','El regalo es para el profesor.'],
+['decl','Ich helfe ___ Kindern.','den',['die','der'],'«helfen» lleva Dativ. Plural: den, y el sustantivo añade -n.','Ayudo a los niños.'],
+
+/* Personalpronomen */
+['pron','Wir besuchen ___ (er) morgen.','ihn',['er','ihm'],'«besuchen» lleva Akkusativ. er → ihn.','Mañana lo visitamos.'],
+['pron','Ich helfe ___ (du).','dir',['dich','du'],'«helfen» lleva Dativ. du → dir.','Te ayudo.'],
+['pron','Kennst du ___ (ich)?','mich',['mir','ich'],'«kennen» lleva Akkusativ. ich → mich.','¿Me conoces?'],
+['pron','Das Buch gehört ___ (ich).','mir',['mich','ich'],'«gehören» lleva Dativ. ich → mir.','El libro es mío.'],
+['pron','Ich rufe ___ (sie, ella) an.','sie',['ihr','ihn'],'«anrufen» lleva Akkusativ. sie → sie (igual al Nominativ).','La llamo.'],
+['pron','Ich gebe ___ (sie, ella) das Buch.','ihr',['sie','ihn'],'Quien recibe → Dativ. sie → ihr.','Le doy el libro a ella.'],
+['pron','___ (wir) gehen ins Kino.','Wir',['Uns','Euch'],'Es el sujeto → Nominativ. wir.','Vamos al cine.'],
+['pron','Der Lehrer hilft ___ (wir).','uns',['wir','euch'],'«helfen» lleva Dativ. wir → uns.','El profesor nos ayuda.'],
+['pron','Ich sehe ___ (ihr).','euch',['ihr','uns'],'«sehen» lleva Akkusativ. ihr → euch.','Los veo a ustedes.'],
+['pron','Wie geht es ___ (Sie)?','Ihnen',['Sie','Ihr'],'«Wie geht es …?» lleva Dativ. Sie → Ihnen.','¿Cómo está usted?'],
+['pron','Ich suche mein Handy. Ich suche ___ (es).','es',['ihm','ihn'],'«suchen» lleva Akkusativ. es → es.','Busco mi celular. Lo busco.'],
+['pron','Das Kind ist krank. Ich helfe ___ (es).','ihm',['es','ihn'],'«helfen» lleva Dativ. es → ihm.','El niño está enfermo. Le ayudo.'],
+['pron','Die Kinder sind nett. Ich danke ___ (sie, ellos).','ihnen',['sie','ihr'],'«danken» lleva Dativ. sie (plural) → ihnen.','Los niños son amables. Les agradezco.'],
+['pron','Schmeckt ___ (du) die Suppe?','dir',['dich','du'],'«schmecken» lleva Dativ. du → dir.','¿Te gusta la sopa?'],
+['pron','Ich brauche ___ (du).','dich',['dir','du'],'«brauchen» lleva Akkusativ. du → dich.','Te necesito.'],
+['pron','Gefällt ___ (er) das Auto?','ihm',['ihn','er'],'«gefallen» lleva Dativ. er → ihm.','¿Le gusta el carro?'],
+['pron','Ich liebe ___ (sie, ella).','sie',['ihr','ihnen'],'«lieben» lleva Akkusativ. sie → sie.','La amo.'],
+['pron','Wir fahren mit ___ (er) nach Hause.','ihm',['ihn','er'],'«mit» siempre lleva Dativ. er → ihm.','Nos vamos a casa con él.'],
+
+/* Präpositionen Akk/Dat */
+['pakdat','¿Qué caso lleva «mit»?','Dativ',['Akkusativ'],'«mit» siempre lleva Dativ (aus, bei, mit, nach, seit, von, zu).','mit → Dativ'],
+['pakdat','¿Qué caso lleva «für»?','Akkusativ',['Dativ'],'«für» siempre lleva Akkusativ (durch, für, gegen, ohne, um).','für → Akkusativ'],
+['pakdat','¿Qué caso lleva «ohne»?','Akkusativ',['Dativ'],'«ohne» siempre lleva Akkusativ.','ohne → Akkusativ'],
+['pakdat','¿Qué caso lleva «seit»?','Dativ',['Akkusativ'],'«seit» siempre lleva Dativ.','seit → Dativ'],
+['pakdat','¿Qué caso lleva «durch»?','Akkusativ',['Dativ'],'«durch» siempre lleva Akkusativ.','durch → Akkusativ'],
+['pakdat','¿Qué caso lleva «bei»?','Dativ',['Akkusativ'],'«bei» siempre lleva Dativ.','bei → Dativ'],
+['pakdat','Das Geschenk ist für ___ Lehrer.','den',['dem','der'],'«für» → Akkusativ. Masculino: den.','El regalo es para el profesor.'],
+['pakdat','Sie kommt aus ___ Schule.','der',['die','den'],'«aus» → Dativ. Femenino: der.','Ella sale de la escuela.'],
+['pakdat','Wir gehen durch ___ Park.','den',['dem','der'],'«durch» → Akkusativ. Masculino: den.','Caminamos por el parque.'],
+['pakdat','___ dem Essen gehen wir spazieren.','Nach',['Für','Gegen'],'«nach» + Dativ = después de.','Después de comer salimos a caminar.'],
+['pakdat','Ich komme ohne ___ Freund.','meinen',['meinem','mein'],'«ohne» → Akkusativ. Masculino: meinen.','Voy sin mi amigo.'],
+['pakdat','Sie wohnt seit ___ Jahr in Berlin.','einem',['einen','ein'],'«seit» → Dativ. Neutro: einem.','Ella vive en Berlín desde hace un año.'],
+['pakdat','Ich gehe zu ___ Arzt.','dem',['den','der'],'«zu» → Dativ. Masculino: dem (zum).','Voy donde el médico.'],
+['pakdat','Der Brief ist von ___ Freundin.','meiner',['meine','meinen'],'«von» → Dativ. Femenino: meiner.','La carta es de mi amiga.'],
+['pakdat','Er ist gegen ___ Plan.','den',['dem','der'],'«gegen» → Akkusativ. Masculino: den.','Él está en contra del plan.'],
+['pakdat','Ich kaufe ein Geschenk für ___ Mutter.','meine',['meiner','meinen'],'«für» → Akkusativ. Femenino: meine.','Compro un regalo para mi mamá.'],
+['pakdat','Sie fährt mit ___ Freundinnen nach Hause.','ihren',['ihre','ihrer'],'«mit» → Dativ. Plural: ihren.','Ella se va a casa con sus amigas.'],
+['pakdat','Die Bank ist um ___ Ecke.','die',['der','dem'],'«um» → Akkusativ. Femenino: die.','El banco está a la vuelta.'],
+
+/* Lokale Präpositionen */
+['lok','Ich fahre ___ Berlin.','nach',['in','zu'],'Ciudades y países sin artículo → nach.','Voy a Berlín.'],
+['lok','Ich gehe ___ meiner Freundin.','zu',['nach','in'],'Para ir donde una persona → zu.','Voy donde mi amiga.'],
+['lok','Ich komme ___ Kolumbien.','aus',['von','nach'],'El origen (país o ciudad) → aus.','Vengo de Colombia.'],
+['lok','Ich wohne ___ Medellín.','in',['nach','zu'],'Dónde (wo?) → in. Las ciudades no llevan artículo.','Vivo en Medellín.'],
+['lok','Das Bild hängt ___ der Wand.','an',['auf','in'],'«an» = pegado a una pared o a un borde.','El cuadro cuelga en la pared.'],
+['lok','Das Buch liegt ___ dem Tisch.','auf',['unter','hinter'],'«auf» = encima, con contacto.','El libro está sobre la mesa.'],
+['lok','Die Katze schläft ___ dem Bett.','unter',['über','neben'],'«unter» = debajo de.','El gato duerme debajo de la cama.'],
+['lok','Die Lampe hängt ___ dem Tisch.','über',['unter','auf'],'«über» = por encima, sin contacto.','La lámpara cuelga sobre la mesa.'],
+['lok','Das Auto steht ___ dem Haus.','vor',['hinter','neben'],'«vor» = delante de.','El carro está delante de la casa.'],
+['lok','Der Supermarkt ist ___ der Bank und dem Café.','zwischen',['neben','hinter'],'«zwischen» = entre.','El supermercado está entre el banco y el café.'],
+['lok','Wir sind in ___ Küche.','der',['die','den'],'¿Wo? (dónde) → Dativ. Femenino: der.','Estamos en la cocina.'],
+['lok','Wir gehen in ___ Küche.','die',['der','dem'],'¿Wohin? (a dónde) → Akkusativ. Femenino: die.','Vamos a la cocina.'],
+['lok','Ich lege das Buch auf ___ Tisch.','den',['dem','der'],'¿Wohin? → Akkusativ. Masculino: den.','Pongo el libro sobre la mesa.'],
+['lok','Er sitzt neben ___ Frau.','der',['die','den'],'¿Wo? → Dativ. Femenino: der.','Él está sentado junto a la mujer.'],
+['lok','Ich bin ___ Hause.','zu',['nach','in'],'«zu Hause» = en casa (dónde).','Estoy en casa.'],
+['lok','Ich fahre ___ Hause.','nach',['zu','in'],'«nach Hause» = a casa (a dónde).','Voy a casa.'],
+['lok','Ich fahre ___ die Schweiz.','in',['nach','zu'],'Países con artículo (die Schweiz) → in + Akkusativ.','Viajo a Suiza.'],
+['lok','Ich hänge das Bild an ___ Wand.','die',['der','dem'],'¿Wohin? → Akkusativ. Femenino: die.','Cuelgo el cuadro en la pared.'],
+
+/* Temporale Präpositionen */
+['temp','Ich stehe ___ 7 Uhr auf.','um',['am','im'],'Hora exacta → um.','Me levanto a las 7.'],
+['temp','Der Kurs ist ___ Montag.','am',['um','im'],'Días de la semana → am.','El curso es el lunes.'],
+['temp','___ Juli habe ich Urlaub.','Im',['Am','Um'],'Meses → im.','En julio tengo vacaciones.'],
+['temp','___ Sommer fahren wir nach Spanien.','Im',['Am','Um'],'Estaciones → im.','En verano viajamos a España.'],
+['temp','Wir haben ___ Wochenende frei.','am',['im','um'],'am Wochenende.','Tenemos libre el fin de semana.'],
+['temp','Der Film beginnt ___ halb acht.','um',['am','in'],'Hora → um (um halb acht).','La película empieza a las siete y media.'],
+['temp','Ich lerne ___ zwei Monaten Deutsch.','seit',['vor','in'],'«seit» + Dativ: empezó en el pasado y sigue.','Aprendo alemán desde hace dos meses.'],
+['temp','Ich habe ___ einem Jahr in Berlin gewohnt.','vor',['seit','in'],'«vor» + Dativ = hace (pasado terminado).','Hace un año viví en Berlín.'],
+['temp','Der Zug fährt ___ zehn Minuten ab.','in',['vor','seit'],'«in» + Dativ = dentro de (futuro).','El tren sale en diez minutos.'],
+['temp','___ dem Unterricht trinke ich Kaffee.','Nach',['Seit','Um'],'«nach» + Dativ = después de.','Después de la clase tomo café.'],
+['temp','Ich arbeite von Montag ___ Freitag.','bis',['um','am'],'«von … bis …» = de … hasta ….','Trabajo de lunes a viernes.'],
+['temp','Ich wohne seit ___ Jahr hier.','einem',['ein','einen'],'«seit» pide Dativ. Neutro: einem.','Vivo aquí desde hace un año.'],
+['temp','Vor ___ Woche war ich krank.','einer',['eine','einem'],'«vor» (tiempo) pide Dativ. Femenino: einer.','Hace una semana estuve enfermo.'],
+['temp','In ___ Monat habe ich Urlaub.','einem',['einen','einer'],'«in» (futuro) pide Dativ. Masculino: einem.','Dentro de un mes tengo vacaciones.'],
+['temp','Nach ___ Arbeit gehe ich einkaufen.','der',['die','den'],'«nach» pide Dativ. Femenino: der.','Después del trabajo voy de compras.'],
+['temp','Wir essen ___ Abend zusammen.','am',['um','im'],'Partes del día → am (am Morgen, am Abend).','Comemos juntos por la noche.'],
+['temp','Das Geschäft ist ___ 9 Uhr geöffnet.','ab',['seit','vor'],'«ab» = a partir de.','La tienda está abierta desde las 9.'],
+['temp','Ich warte ___ 5 Uhr auf dich.','bis',['seit','vor'],'«bis» = hasta.','Te espero hasta las 5.'],
+
+/* Komparativ und Superlativ */
+['komp','Mein Bruder ist ___ als ich.','älter',['alt','am ältesten'],'Comparación con «als» → Komparativ: alt → älter.','Mi hermano es mayor que yo.'],
+['komp','Berlin ist größer ___ Hamburg.','als',['wie','so'],'Con Komparativ se compara con «als».','Berlín es más grande que Hamburgo.'],
+['komp','Er ist so groß ___ sein Vater.','wie',['als','denn'],'Igualdad: so … wie.','Él es tan alto como su papá.'],
+['komp','Das ist das ___ Auto.','teuerste',['teurer','am teuersten'],'Antes de un sustantivo: artículo + adjetivo + -ste. teuer → teuerste.','Este es el carro más caro.'],
+['komp','Ich spiele ___ Fußball als Tennis.','lieber',['mehr','besser'],'«gern» → lieber → am liebsten.','Prefiero jugar fútbol que tenis.'],
+['komp','Pizza schmeckt mir ___.','am besten',['besser','gut'],'«gut» → besser → am besten. Aquí es «lo que más me gusta».','La pizza es lo que más me gusta.'],
+['komp','Im Sommer ist es ___ als im Winter.','wärmer',['warm','am wärmsten'],'warm → wärmer (con Umlaut).','En verano hace más calor que en invierno.'],
+['komp','Welcher Berg ist ___ in Deutschland?','am höchsten',['höher','hochsten'],'hoch → höher → am höchsten.','¿Cuál es la montaña más alta de Alemania?'],
+['komp','Ich trinke ___ Wasser als Cola.','mehr',['viel','am meisten'],'viel → mehr → am meisten.','Tomo más agua que gaseosa.'],
+['komp','Mein Deutsch wird ___.','besser',['gut','am besten'],'gut → besser (irregular).','Mi alemán está mejorando.'],
+['komp','Die U-Bahn ist ___ als der Bus.','schneller',['schnell','am schnellsten'],'schnell → schneller.','El metro es más rápido que el bus.'],
+['komp','Die Zugspitze ist der ___ Berg Deutschlands.','höchste',['höher','am höchsten'],'Antes del sustantivo: der höchste. hoch → höchste.','La Zugspitze es la montaña más alta de Alemania.'],
+['komp','Mein Zimmer ist ___ als dein Zimmer.','kleiner',['klein','am kleinsten'],'klein → kleiner.','Mi cuarto es más pequeño que el tuyo.'],
+['komp','Dieses Buch ist ___ als das andere.','interessanter',['interessant','am interessantesten'],'interessant → interessanter (sin Umlaut).','Este libro es más interesante que el otro.'],
+['komp','Sie ist die ___ Schülerin in der Klasse.','jüngste',['jünger','am jüngsten'],'jung → jünger → jüngste (con Umlaut).','Ella es la alumna más joven de la clase.'],
+['komp','Wer spricht ___ Deutsch im Kurs?','am besten',['besser','gut'],'Superlativo con verbo: am + -sten. gut → am besten.','¿Quién habla mejor alemán en el curso?'],
+['komp','Das Hotel ist nicht ___ teuer wie das andere.','so',['als','am'],'Igualdad: so … wie.','El hotel no es tan caro como el otro.'],
+['komp','Im Winter sind die Tage ___ als im Sommer.','kürzer',['kurz','am kürzesten'],'kurz → kürzer (con Umlaut).','En invierno los días son más cortos que en verano.'],
+
+/* Modalverben */
+['mod','Ich ___ gut schwimmen.','kann',['können','kannst'],'Con «ich» → kann (sin -t).','Sé nadar bien.'],
+['mod','Du ___ hier nicht rauchen.','darfst',['musst','willst'],'«nicht dürfen» = está prohibido. Con «du» → darfst.','Aquí no puedes fumar.'],
+['mod','Wir ___ morgen früh aufstehen.','müssen',['müsst','muss'],'Con «wir» → müssen (igual al infinitivo).','Mañana tenemos que madrugar.'],
+['mod','Er ___ Arzt werden.','will',['wollen','willst'],'Con «er» → will (sin -t).','Él quiere ser médico.'],
+['mod','Ich ___ einen Kaffee, bitte.','möchte',['möchten','möchtest'],'Con «ich» → möchte. Es la forma cortés de pedir.','Quisiera un café, por favor.'],
+['mod','Ihr ___ leise sein.','müsst',['müssen','musst'],'Con «ihr» → müsst.','Ustedes tienen que estar callados.'],
+['mod','Kannst du mir helfen? Ja, ich ___ dir helfen.','kann',['kannst','können'],'Con «ich» → kann.','¿Puedes ayudarme? Sí, puedo ayudarte.'],
+['mod','Was ___ du heute machen?','willst',['will','wollt'],'Con «du» → willst.','¿Qué quieres hacer hoy?'],
+['mod','Der Arzt sagt: Du ___ mehr Wasser trinken.','sollst',['sollt','soll'],'Con «du» → sollst. «sollen» = lo que otro te dice o aconseja.','El médico dice: debes tomar más agua.'],
+['mod','Sie (ellos) ___ nicht kommen, sie sind krank.','können',['kann','könnt'],'Con «sie» (ellos) → können.','Ellos no pueden venir, están enfermos.'],
+['mod','Ich muss heute Abend ___.','arbeiten',['gearbeitet','arbeite'],'Con un modal, el otro verbo va al final en infinitivo.','Esta noche tengo que trabajar.'],
+['mod','Wir wollen ins Kino ___.','gehen',['gegangen','gehst'],'Con un modal, el otro verbo va al final en infinitivo.','Queremos ir al cine.'],
+['mod','Darf ich Sie etwas ___?','fragen',['gefragt','fragt'],'Con un modal, el otro verbo va al final en infinitivo.','¿Puedo preguntarle algo?'],
+['mod','Meine Eltern ___ nicht gut Deutsch sprechen.','können',['kann','könnt'],'Con un sujeto plural (Eltern = sie) → können.','Mis padres no saben hablar bien alemán.'],
+['mod','Er ___ heute nicht kommen. Er ist krank.','kann',['können','kannst'],'Con «er» → kann (sin -t).','Hoy él no puede venir. Está enfermo.'],
+['mod','Hier ___ man nicht parken.','darf',['dürfen','darfst'],'Con «man» → darf. Prohibición.','Aquí no se puede estacionar.'],
+['mod','Wann ___ ihr kommen?','wollt',['wollen','willst'],'Con «ihr» → wollt.','¿Cuándo quieren venir?'],
+['mod','Ich ___ nicht tanzen. Ich bin müde.','will',['wollen','willst'],'Con «ich» → will (sin -t).','No quiero bailar. Estoy cansado.']
+];
+const ITEMS = RAW.map(function (r, i) { return {id:r[0] + ':' + i, t:r[0], s:r[1], a:r[2], w:r[3], why:r[4], es:r[5]}; });
+const hasBlank = function (it) { return it.s.indexOf('___') >= 0; };
+const fullText = function (it) { return it.s.replace('___', it.a); };
+
+/* ---------- Progreso ---------- */
+function mastered(id) {
+  const its = ITEMS.filter(function (i) { return i.t === id; });
+  const m = its.filter(function (i) { return (S.box[i.id] | 0) >= 2; }).length;
+  return {m:m, n:its.length};
+}
+
+/* ---------- Vista: Temas ---------- */
+function topicsHTML() {
+  if (S.topic) return topicDetailHTML(TOPIC[S.topic]);
+  const cards = TOPICS.map(function (t) {
+    const p = mastered(t.id), pct = Math.round(100 * p.m / p.n);
+    return '<li><button class="md-card elevated md-card-link topic" data-topic="' + t.id + '" style="width:100%;text-align:left;border:0;font:inherit;color:inherit">' +
+      '<span class="md-card-row"><span class="md-avatar">' + ic(t.icon) + '</span>' +
+      '<span class="md-body"><span class="t-title-m" style="display:block">' + esc(t.name) + '</span><span class="t-body-m muted" style="display:block">' + esc(t.sub) + '</span></span>' +
+      ic('chevron_right') + '</span>' +
+      '<span class="prog t-label-m"><span>' + p.n + ' ejercicios</span><span>' + p.m + ' dominados</span></span>' +
+      '<span class="md-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></span></button></li>';
+  }).join('');
+  return '<p class="t-body-l muted lead">Ocho temas para repasar. Abre un tema para ver el resumen o ve directo a practicar.</p>' +
+    '<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">' + cards + '</ul>' +
+    '<button class="md-btn filled has-icon lg block" data-practice="all">' + ic('quiz') + 'Practicar todos los temas</button>';
+}
+function topicDetailHTML(t) {
+  const p = mastered(t.id);
+  return '<div class="md-row"><button class="md-btn text has-icon" data-back="1">' + ic('arrow_back') + 'Todos los temas</button></div>' +
+    '<div><h2 class="t-headline-s">' + esc(t.name) + '</h2><p class="t-body-m muted">' + esc(t.sub) + '</p></div>' +
+    t.html() +
+    '<button class="md-btn filled has-icon lg block" data-practice="' + t.id + '">' + ic('quiz') + 'Practicar este tema (' + p.n + ')</button>';
+}
+
+/* ---------- Vista: Practicar ---------- */
+const WGT = [10, 6, 3, 1.5, 0.5];
+function pool() { return ITEMS.filter(function (it) { return S.filter === 'all' || it.t === S.filter; }); }
+function choose() {
+  const p = pool();
+  const ws = p.map(function (it) { const b = S.box[it.id] | 0; let w = WGT[Math.min(4, b)]; if (S.recent.indexOf(it.id) >= 0) w *= 0.01; return w; });
+  let t = ws.reduce(function (a, b) { return a + b; }, 0) * Math.random();
+  for (let i = 0; i < p.length; i++) { t -= ws[i]; if (t <= 0) return p[i]; }
+  return p[p.length - 1];
+}
+function newQuestion() {
+  S.queue.forEach(function (r) { r.wait--; });
+  const r = S.queue.find(function (x) { return x.wait <= 0; });
+  let it, retry = false;
+  if (r) { S.queue.splice(S.queue.indexOf(r), 1); it = r.it; retry = true; }
+  else { it = choose(); }
+  S.recent.push(it.id); if (S.recent.length > 4) S.recent.shift();
+  S.q = {it:it, opts:shuffle([it.a].concat(it.w)), retry:retry};
+  S.answered = null;
+}
+function answer(i) {
+  if (S.answered !== null || !S.q || i < 0 || i >= S.q.opts.length) return;
+  const q = S.q, ok = q.opts[i] === q.it.a, k = q.it.id;
+  S.answered = i; S.total++;
+  if (ok) { S.correct++; S.streak++; if (S.streak > S.best) S.best = S.streak; S.box[k] = Math.min(4, (S.box[k] | 0) + 1); }
+  else { S.streak = 0; S.box[k] = 0; S.queue.push({it:q.it, wait:3 + Math.floor(Math.random() * 3)}); }
+  persist(); renderPractice();
+}
+function nextQ() { newQuestion(); renderPractice(); }
+function resetSession() { S.queue = []; S.recent = []; S.q = null; S.answered = null; }
+
+function quizHTML() {
+  const q = S.q, it = q.it, done = S.answered !== null;
+  const ok = done && q.opts[S.answered] === it.a;
+  let body;
+  if (hasBlank(it)) {
+    const parts = it.s.split('___');
+    const mid = done ? '<span class="slot filled">' + esc(it.a) + '</span>' : '<span class="slot">?</span>';
+    body = '<p class="sentence">' + esc(parts[0]) + mid + esc(parts[1]) + '</p><p class="t-body-l prompt">' + esc(it.es) + '</p>';
+  } else {
+    body = '<p class="question">' + esc(it.s) + '</p>';
+  }
+  const n = q.opts.length;
+  const picks = '<div class="picks' + (n === 3 ? ' n3' : '') + '" style="--n:' + n + '">' + q.opts.map(function (o, i) {
+    let cls = '';
+    if (done) cls = o === it.a ? ' ok' : (S.answered === i ? ' bad' : '');
+    return '<button class="pick' + cls + '" data-opt="' + i + '"' + (done ? ' disabled' : '') + '>' + esc(o) + '</button>';
+  }).join('') + '</div>';
+  let fb = '';
+  if (done) {
+    fb = '<div class="md-card fbk ' + (ok ? 'c-success' : 'c-error') + '" role="status">' +
+      '<h3>' + ic(ok ? 'check_circle' : 'cancel', true) + (ok ? '¡Richtig!' : 'Todavía no') + '</h3>' +
+      (hasBlank(it) ? '<p class="t-body-m"><b>' + esc(fullText(it)) + '</b></p>' : '') +
+      '<p class="t-body-m">' + esc(it.why) + '</p>' +
+      '<div class="md-row" style="margin-top:4px;flex-wrap:wrap"><button class="md-btn filled" data-act="next" id="nextbtn">Siguiente</button>' +
+      (hasBlank(it) ? speakBtn(fullText(it)) : '') +
+      '<button class="md-btn text has-icon" data-topic-from="' + it.t + '">' + ic('menu_book') + 'Ver el tema</button></div></div>';
+  }
+  return '<div class="md-card elevated quiz"><div class="qtop"><span class="md-chip static">' + esc(TOPIC[it.t].name) + '</span>' +
+    (q.retry ? '<span class="md-chip static accent">Repaso de un fallo</span>' : '') + '</div>' + body +
+    (done ? '' : '<p class="prompt t-body-m">' + (hasBlank(it) ? '¿Qué palabra va en el hueco?' : 'Elige la respuesta correcta.') + '</p>') + picks + fb + '</div>';
+}
+function practiceHTML() {
+  const chips = chip('Todos', S.filter === 'all', 'data-filter="all"') + TOPICS.map(function (t) {
+    return chip(esc(t.name), S.filter === t.id, 'data-filter="' + t.id + '"');
+  }).join('');
+  const stats = '<div class="stats"><div class="md-card stat"><span class="t-label-m">Racha</span><b>' + S.streak + '</b></div>' +
+    '<div class="md-card stat"><span class="t-label-m">Mejor racha</span><b>' + S.best + '</b></div>' +
+    '<div class="md-card stat"><span class="t-label-m">Aciertos</span><b>' + S.correct + '/' + S.total + '</b></div></div>';
+  return '<div class="ctl"><span class="t-label-m">Tema</span><div class="md-chips" role="group" aria-label="Tema">' + chips + '</div></div>' + stats + quizHTML();
+}
+function renderPractice() {
+  view.innerHTML = practiceHTML();
+  if (S.answered !== null) { const b = document.getElementById('nextbtn'); if (b) b.focus({preventScroll:true}); }
+}
+
+/* ---------- Navegación y eventos ---------- */
+function setTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.md-nav-item').forEach(function (b) {
+    const on = b.dataset.tab === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+  });
+  if (t === 'topics') view.innerHTML = topicsHTML();
+  else { if (!S.q) newQuestion(); renderPractice(); }
+}
+function startPractice(filter) { S.filter = filter; resetSession(); newQuestion(); setTab('practice'); window.scrollTo(0, 0); }
+document.querySelector('.md-nav').addEventListener('click', function (e) {
+  const b = e.target.closest('.md-nav-item');
+  if (b) { if (b.dataset.tab === 'topics') S.topic = null; setTab(b.dataset.tab); window.scrollTo(0, 0); }
+});
+view.addEventListener('click', function (e) {
+  const say = e.target.closest('[data-say]');
+  if (say) { speak(say.dataset.say); return; }
+  const tp = e.target.closest('[data-topic]');
+  if (tp) { S.topic = tp.dataset.topic; view.innerHTML = topicsHTML(); window.scrollTo(0, 0); return; }
+  const tf = e.target.closest('[data-topic-from]');
+  if (tf) { S.topic = tf.dataset.topicFrom; setTab('topics'); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-back]')) { S.topic = null; view.innerHTML = topicsHTML(); window.scrollTo(0, 0); return; }
+  const pr = e.target.closest('[data-practice]');
+  if (pr) { startPractice(pr.dataset.practice); return; }
+  const fl = e.target.closest('[data-filter]');
+  if (fl) { S.filter = fl.dataset.filter; resetSession(); newQuestion(); renderPractice(); return; }
+  const op = e.target.closest('[data-opt]');
+  if (op) { answer(parseInt(op.dataset.opt, 10)); return; }
+  if (e.target.closest('[data-act="next"]')) nextQ();
+});
+document.addEventListener('keydown', function (e) {
+  if (S.tab !== 'practice' || e.metaKey || e.ctrlKey || e.altKey || !S.q) return;
+  if (S.answered === null && ['1', '2', '3'].indexOf(e.key) >= 0) answer(parseInt(e.key, 10) - 1);
+  else if (S.answered !== null && (e.key === 'n' || (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))))) { e.preventDefault(); nextQ(); }
+});
+if (hasSpeech) { try { speechSynthesis.getVoices(); } catch (e) {} }
+setTab('topics');
+})();
+</script>
+</body>
+</html>
