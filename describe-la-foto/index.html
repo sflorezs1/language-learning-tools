@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F9F9FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<title>Describe la foto</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap">
+<link rel="stylesheet" href="../material.css">
+<style>
+.view{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.scroll{overflow-x:auto}
+table.ptab{width:100%;border-collapse:collapse;font:400 15px/22px var(--md-font)}
+.ptab th{padding:8px 6px;text-align:left;font:500 12px/16px var(--md-font);letter-spacing:.3px;text-transform:uppercase;color:var(--md-on-surface-variant)}
+.ptab td{padding:9px 6px;border-top:1px solid var(--md-outline-variant);overflow-wrap:anywhere}
+.ptab td:first-child,.ptab th:first-child{padding-left:0}
+.ptab td:last-child,.ptab th:last-child{padding-right:0}
+.ptab td.b{font-weight:500}
+.ptab td.es{color:var(--md-on-surface-variant)}
+.formula{font:500 18px/26px var(--md-font);letter-spacing:0;overflow-wrap:anywhere}
+.formula b{color:var(--md-primary)}
+
+/* Foto */
+.photo{display:block;width:100%;max-height:min(62vh,560px);object-fit:contain;border-radius:16px;background:var(--md-surface-variant)}
+.photo-card{padding:12px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.qtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stmts{display:flex;flex-direction:column;gap:8px}
+.stmt{position:relative;overflow:hidden;display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 16px;border:1px solid var(--md-outline);border-radius:12px;background:transparent;color:var(--md-on-surface);text-align:left;font:400 16px/24px var(--md-font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stmt::before{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .15s;pointer-events:none}
+.stmt:hover:not(:disabled)::before{opacity:.06}
+.stmt .md-icon{flex:none;color:var(--md-on-surface-variant)}
+.stmt[aria-pressed="true"]{border-color:var(--md-primary);background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.stmt[aria-pressed="true"] .md-icon{color:var(--md-primary)}
+.stmt:disabled{cursor:default}
+.stmt .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.stmt .de{font-weight:500}
+.stmt .note{font:400 14px/20px var(--md-font);color:inherit;opacity:.85}
+.stmt.ok{border-color:transparent;background:var(--md-success-container);color:var(--md-on-success-container)}
+.stmt.ok .md-icon{color:inherit}
+.stmt.bad{border-color:transparent;background:var(--md-error-container);color:var(--md-on-error-container)}
+.stmt.bad .md-icon{color:inherit}
+.stmt.neutral{opacity:.9}
+.say{flex:none;margin:-8px -8px -8px 0}
+.res{display:flex;flex-direction:column;gap:8px}
+.res h3{display:flex;align-items:center;gap:8px;font:500 16px/24px var(--md-font);letter-spacing:.15px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{display:flex;flex-direction:column;padding:12px 16px}
+.stat .t-label-m{color:var(--md-on-surface-variant)}
+.stat b{font:400 24px/32px var(--md-font);font-variant-numeric:tabular-nums}
+
+/* Galería */
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--md-surface-variant);aspect-ratio:1/1}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .sc{position:absolute;left:8px;bottom:8px;padding:0 10px;border-radius:999px;background:var(--md-inverse-surface);color:var(--md-inverse-on-surface);font:500 12px/24px var(--md-font)}
+.tile .sc.full{background:var(--md-success);color:var(--md-on-success)}
+.tile::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .15s}
+.tile:hover::after{opacity:.08}
+@media (max-width:380px){.stmt{padding:12px}}
+</style>
+</head>
+<body>
+
+<header class="md-top">
+  <div class="md-top-in has-action">
+    <a class="md-icon-btn" href="../" aria-label="Todas las herramientas"><span class="md-icon" aria-hidden="true">arrow_back</span></a>
+    <h1>Describe la foto</h1>
+    <a class="md-icon-btn" href="../atribuciones/" aria-label="Atribuciones" title="Atribuciones"><span class="md-icon" aria-hidden="true">info</span></a>
+  </div>
+</header>
+
+<main class="md-main"><div class="view" id="view"></div></main>
+
+<nav class="md-nav" role="tablist" aria-label="Secciones">
+  <div class="md-nav-in">
+    <button class="md-nav-item" role="tab" data-tab="practice" aria-selected="true"><span class="md-nav-ind"><span class="md-icon" aria-hidden="true">image_search</span></span><span>Practicar</span></button>
+    <button class="md-nav-item" role="tab" data-tab="photos" aria-selected="false"><span class="md-nav-ind"><span class="md-icon" aria-hidden="true">photo_library</span></span><span>Fotos</span></button>
+    <button class="md-nav-item" role="tab" data-tab="phrases" aria-selected="false"><span class="md-nav-ind"><span class="md-icon" aria-hidden="true">chat</span></span><span>Frases</span></button>
+  </div>
+</nav>
+<div class="md-snack" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Datos ----------
+   Cada foto: archivo y 8 frases [alemán, ¿es verdadera? (1/0), español, corrección si es falsa]. words: vocabulario. */
+const PHOTOS = [
+{f:'01.jpg', t:'Mercado', stm:[
+ ['Es gibt viele Orangen und Mandarinen.',1,'Hay muchas naranjas y mandarinas.'],
+ ['Der Mann trägt ein helles Poloshirt und eine Jeans.',1,'El hombre lleva una camiseta polo clara y jeans.'],
+ ['Der Mann hat lange Haare.',1,'El hombre tiene el pelo largo.'],
+ ['Die Frau rechts trägt ein gestreiftes Hemd.',1,'La mujer de la derecha lleva una camisa de rayas.'],
+ ['Über dem Stand hängen Lampen.',1,'Sobre el puesto cuelgan lámparas.'],
+ ['Der Mann trägt einen Hut.',0,'El hombre lleva un sombrero.','No lleva sombrero.'],
+ ['Der Markt ist draußen.',0,'El mercado es al aire libre.','Está dentro de un edificio.'],
+ ['Der Mann sitzt auf einem Stuhl.',0,'El hombre está sentado en una silla.','Está de pie.']],
+ words:[['der Markt','el mercado'],['die Orange','la naranja'],['die Lampe','la lámpara'],['die Jeans','los jeans'],['hängen','colgar'],['gestreift','de rayas']]},
+{f:'02.jpg', t:'Estación', stm:[
+ ['Der Verkäufer trägt einen orangen Pullover.',1,'El vendedor lleva un suéter naranja.'],
+ ['Der Mann mit dem grünen Rucksack trägt eine blaue Jacke.',1,'El hombre de la mochila verde lleva una chaqueta azul.'],
+ ['Der Kiosk ist rot.',1,'El quiosco es rojo.'],
+ ['Links steht ein blauer Koffer.',1,'A la izquierda hay una maleta azul.'],
+ ['Es sind viele Leute im Bahnhof.',1,'Hay mucha gente en la estación.'],
+ ['Der Mann mit dem Rucksack trägt eine rote Hose.',0,'El hombre de la mochila lleva un pantalón rojo.','El pantalón es beige.'],
+ ['Der Kiosk verkauft Blumen.',0,'El quiosco vende flores.','Vende baguettes y croissants.'],
+ ['Die Frau rechts hat kurze, blonde Haare.',0,'La mujer de la derecha tiene el pelo corto y rubio.','Tiene el pelo largo.']],
+ words:[['der Bahnhof','la estación'],['der Verkäufer','el vendedor'],['der Rucksack','la mochila'],['der Koffer','la maleta'],['die Jacke','la chaqueta'],['die Leute','la gente']]},
+{f:'03.jpg', t:'Salón de clases', stm:[
+ ['Ein junger Mann trägt eine braune Weste und steht hinter den Leuten.',1,'Un joven lleva un chaleco marrón y está de pie detrás de la gente.'],
+ ['Die Frau mit den roten Haaren trägt eine Brille.',1,'La mujer de pelo rojo lleva gafas.'],
+ ['Der Mann rechts schreibt mit einem roten Stift.',1,'El hombre de la derecha escribe con un bolígrafo rojo.'],
+ ['Es gibt zwei große Fenster.',1,'Hay dos ventanas grandes.'],
+ ['Die Wände sind gelb.',1,'Las paredes son amarillas.'],
+ ['Die Frau im rot-schwarzen Pullover hat blonde Haare.',0,'La mujer del suéter rojo y negro tiene el pelo rubio.','Tiene el pelo oscuro.'],
+ ['Alle Leute schlafen.',0,'Todos duermen.','Escriben y estudian.'],
+ ['Das Klassenzimmer ist voll.',0,'El salón está lleno.','Hay muchos pupitres vacíos.']],
+ words:[['das Klassenzimmer','el salón de clases'],['das Fenster','la ventana'],['der Stift','el bolígrafo'],['die Weste','el chaleco'],['schreiben','escribir'],['leer','vacío']]},
+{f:'04.jpg', t:'Café', stm:[
+ ['Der Mann links trägt eine rote Hose.',1,'El hombre de la izquierda lleva un pantalón rojo.'],
+ ['Die Frau hat lange Haare und trägt ein Kleid.',1,'La mujer tiene el pelo largo y lleva un vestido.'],
+ ['Hinter den Leuten stehen weiße Roller.',1,'Detrás de la gente hay scooters blancos.'],
+ ['Auf der Straße stehen weiße Autos.',1,'En la calle hay carros blancos.'],
+ ['Es gibt viele grüne Bäume.',1,'Hay muchos árboles verdes.'],
+ ['Der Mann rechts trägt ein weißes T-Shirt.',0,'El hombre de la derecha lleva una camiseta blanca.','La camiseta es negra.'],
+ ['Es regnet.',0,'Está lloviendo.','Hace sol.'],
+ ['Die Leute sitzen auf dem Boden.',0,'La gente está sentada en el suelo.','Están sentados en sillas.']],
+ words:[['das Café','el café'],['der Stuhl','la silla'],['der Tisch','la mesa'],['das Kleid','el vestido'],['der Roller','el scooter'],['der Baum','el árbol']]},
+{f:'05.jpg', t:'Cocina', stm:[
+ ['Die Frauen kochen zusammen.',1,'Las mujeres cocinan juntas.'],
+ ['Eine Frau rührt die Soße mit einem Holzlöffel.',1,'Una mujer revuelve la salsa con una cuchara de madera.'],
+ ['Beide Frauen tragen eine Schürze.',1,'Las dos mujeres llevan delantal.'],
+ ['Im Topf ist eine rote Soße.',1,'En la olla hay una salsa roja.'],
+ ['Auf der Arbeitsplatte steht eine weiße Schüssel.',1,'Sobre la encimera hay un recipiente blanco.'],
+ ['Die Frau rechts hat lange, blonde Haare.',0,'La mujer de la derecha tiene el pelo largo y rubio.','Tiene el pelo corto y oscuro.'],
+ ['Eine Frau trägt eine grüne Schürze.',0,'Una mujer lleva un delantal verde.','Los delantales son marrones.'],
+ ['Die Frauen essen Pizza.',0,'Las mujeres comen pizza.','Cocinan una salsa.']],
+ words:[['kochen','cocinar'],['die Schürze','el delantal'],['der Löffel','la cuchara'],['der Topf','la olla'],['die Soße','la salsa'],['die Schüssel','el recipiente']]},
+{f:'06.jpg', t:'Familia', stm:[
+ ['Es gibt einen Mann, eine Frau und ein Mädchen.',1,'Hay un hombre, una mujer y una niña.'],
+ ['Das Mädchen trägt eine Brille.',1,'La niña lleva gafas.'],
+ ['Das Mädchen hält einen Fächer.',1,'La niña sostiene un abanico.'],
+ ['Die Frau trägt ein langes, rosa Kleid.',1,'La mujer lleva un vestido largo rosa.'],
+ ['Der Mann trägt eine schwarze Hose.',1,'El hombre lleva un pantalón negro.'],
+ ['Der Mann trägt eine Brille.',0,'El hombre lleva gafas.','No lleva gafas.'],
+ ['Das Mädchen hat kurze Haare.',0,'La niña tiene el pelo corto.','Tiene el pelo largo.'],
+ ['Die Frau trägt ein blaues Kleid.',0,'La mujer lleva un vestido azul.','El vestido es rosa.']],
+ words:[['das Mädchen','la niña'],['der Fächer','el abanico'],['die Brille','las gafas'],['das Kleid','el vestido'],['die Hose','el pantalón'],['rosa','rosado']]},
+{f:'07.jpg', t:'Calle', stm:[
+ ['Eine Frau fährt Fahrrad.',1,'Una mujer va en bicicleta.'],
+ ['Das Fahrrad ist rosa und hat einen Korb.',1,'La bicicleta es rosada y tiene una canasta.'],
+ ['Das Gebäude ist rot.',1,'El edificio es rojo.'],
+ ['Rechts stehen zwei Roller.',1,'A la derecha hay dos scooters.'],
+ ['Auf dem Gehweg gehen zwei ältere Leute.',1,'Por la acera caminan dos personas mayores.'],
+ ['Die Frau auf dem Fahrrad trägt ein rotes Kleid.',0,'La mujer de la bicicleta lleva un vestido rojo.','Lleva una camiseta negra y leggings.'],
+ ['Der ältere Mann trägt einen Hut.',0,'El hombre mayor lleva un sombrero.','No lleva sombrero.'],
+ ['Es ist Nacht.',0,'Es de noche.','Es de día.']],
+ words:[['das Fahrrad','la bicicleta'],['der Korb','la canasta'],['das Gebäude','el edificio'],['der Gehweg','la acera'],['älter','mayor'],['die Straße','la calle']]},
+{f:'08.jpg', t:'Tres mujeres', stm:[
+ ['Die Frau vorne hat schwarze, lockige Haare.',1,'La mujer de delante tiene el pelo negro y rizado.'],
+ ['Die Frau in der Mitte hat blonde Locken.',1,'La mujer del medio tiene rizos rubios.'],
+ ['Die Frau hinten hat kurze, glatte, schwarze Haare.',1,'La mujer de atrás tiene el pelo corto, liso y negro.'],
+ ['Die Frau in der Mitte trägt ein lila Oberteil.',1,'La mujer del medio lleva una blusa morada.'],
+ ['Die Frau vorne trägt eine karierte Jacke.',1,'La mujer de delante lleva una chaqueta de cuadros.'],
+ ['Die Frau vorne hat blonde Haare.',0,'La mujer de delante tiene el pelo rubio.','Tiene el pelo negro.'],
+ ['Eine Frau trägt eine Brille.',0,'Una mujer lleva gafas.','Ninguna lleva gafas.'],
+ ['Alle Frauen lachen.',0,'Todas las mujeres se ríen.','Todas miran con seriedad.']],
+ words:[['die Haare','el pelo'],['lockig','rizado'],['glatt','liso'],['blond','rubio'],['kariert','de cuadros'],['lila','morado']]},
+{f:'09.jpg', t:'Picnic', stm:[
+ ['Die Sonne scheint zwischen den Bäumen.',1,'El sol brilla entre los árboles.'],
+ ['Eine Gruppe macht ein Picknick.',1,'Un grupo hace un picnic.'],
+ ['Neben der Gruppe stehen zwei Fahrräder.',1,'Junto al grupo hay dos bicicletas.'],
+ ['Die Decke ist orange.',1,'La manta es naranja.'],
+ ['Hinter den Bäumen ist Wasser.',1,'Detrás de los árboles hay agua.'],
+ ['Der Mann hat einen langen Bart.',0,'El hombre tiene una barba larga.','No tiene barba.'],
+ ['Es ist Nacht.',0,'Es de noche.','Es de día, con el sol bajo.'],
+ ['Die Leute sitzen an einem Tisch.',0,'La gente está sentada a una mesa.','Están sentados sobre una manta.']],
+ words:[['der Park','el parque'],['das Picknick','el picnic'],['die Decke','la manta'],['der Baum','el árbol'],['das Wasser','el agua'],['die Sonne','el sol']]},
+{f:'10.jpg', t:'Niños', stm:[
+ ['Das Mädchen trägt ein rotes Kleid.',1,'La niña lleva un vestido rojo.'],
+ ['Das Mädchen hat einen Pferdeschwanz.',1,'La niña tiene una cola de caballo.'],
+ ['Das Kind rechts hält eine Giraffe.',1,'El niño de la derecha sostiene una jirafa.'],
+ ['Zwischen den Kindern steht ein Turm aus bunten Klötzen.',1,'Entre los niños hay una torre de bloques de colores.'],
+ ['Die Kinder sind in einem Zimmer.',1,'Los niños están en una habitación.'],
+ ['Das Kind rechts trägt eine rote Hose.',0,'El niño de la derecha lleva un pantalón rojo.','La ropa es verde.'],
+ ['Das Mädchen hält einen Hund.',0,'La niña sostiene un perro.','Sostiene un elefante.'],
+ ['Die Kinder sitzen auf einem Sofa.',0,'Los niños están sentados en un sofá.','Están en el suelo.']],
+ words:[['das Kind','el niño'],['der Turm','la torre'],['der Klotz','el bloque'],['die Giraffe','la jirafa'],['der Pferdeschwanz','la cola de caballo'],['bunt','de colores']]},
+{f:'11.jpg', t:'Sombrero', stm:[
+ ['Die Person lacht.',1,'La persona se ríe.'],
+ ['Die Person trägt einen Hut.',1,'La persona lleva un sombrero.'],
+ ['Die Person trägt eine Brille.',1,'La persona lleva gafas.'],
+ ['Hinter der Person steht eine Straßenlampe.',1,'Detrás de la persona hay un farol.'],
+ ['Das Foto ist schwarz-weiß.',1,'La foto es en blanco y negro.'],
+ ['Die Person hat lange Haare.',0,'La persona tiene el pelo largo.','Tiene el pelo corto.'],
+ ['Die Person ist traurig.',0,'La persona está triste.','Se está riendo.'],
+ ['Die Person trägt einen Schal.',0,'La persona lleva una bufanda.','Lleva una camiseta.']],
+ words:[['der Hut','el sombrero'],['lachen','reír'],['die Brille','las gafas'],['die Straßenlampe','el farol'],['schwarz-weiß','blanco y negro'],['der Ohrring','el arete']]},
+{f:'12.jpg', t:'Ventana', stm:[
+ ['Die Frau trägt eine Brille.',1,'La mujer lleva gafas.'],
+ ['Die Frau trägt eine weiße Jacke.',1,'La mujer lleva una chaqueta blanca.'],
+ ['Die Frau schaut aus dem Fenster.',1,'La mujer mira por la ventana.'],
+ ['Die Frau hat braune Haare.',1,'La mujer tiene el pelo castaño.'],
+ ['Das Foto zeigt eine junge Frau.',1,'La foto muestra a una mujer joven.'],
+ ['Die Frau lacht laut.',0,'La mujer se ríe a carcajadas.','Mira con calma.'],
+ ['Die Frau hat kurze, rote Haare.',0,'La mujer tiene el pelo corto y rojo.','Tiene el pelo castaño.'],
+ ['Die Frau trägt ein schwarzes Kleid.',0,'La mujer lleva un vestido negro.','Lleva una chaqueta blanca.']],
+ words:[['die Brille','las gafas'],['die Jacke','la chaqueta'],['das Fenster','la ventana'],['schauen','mirar'],['braun','castaño, marrón'],['jung','joven']]},
+{f:'13.jpg', t:'Hombre con barba', stm:[
+ ['Der Mann hat einen langen, dunklen Bart.',1,'El hombre tiene una barba larga y oscura.'],
+ ['Der Mann hat schwarze Haare.',1,'El hombre tiene el pelo negro.'],
+ ['Der Mann trägt ein gemustertes Hemd.',1,'El hombre lleva una camisa estampada.'],
+ ['Hinter dem Mann sind grüne Blätter.',1,'Detrás del hombre hay hojas verdes.'],
+ ['Der Mann schaut zur Seite.',1,'El hombre mira hacia un lado.'],
+ ['Der Mann trägt eine Brille.',0,'El hombre lleva gafas.','No lleva gafas.'],
+ ['Der Mann hat keinen Bart.',0,'El hombre no tiene barba.','Tiene una barba larga.'],
+ ['Der Mann trägt einen roten Pullover.',0,'El hombre lleva un suéter rojo.','Lleva una camisa clara con dibujos.']],
+ words:[['der Bart','la barba'],['dunkel','oscuro'],['das Hemd','la camisa'],['gemustert','estampado'],['das Blatt','la hoja'],['zur Seite','hacia un lado']]}
+];
+
+/* ---------- Utilidades ---------- */
+const view = document.getElementById('view');
+const store = {
+  get: function () { try { return JSON.parse(localStorage.getItem('desc.v1')) || {}; } catch (e) { return {}; } },
+  set: function (o) { try { localStorage.setItem('desc.v1', JSON.stringify(o)); } catch (e) {} }
+};
+const saved = store.get();
+const S = {tab:'practice', best:saved.best || {}, cur:-1, order:[], sel:{}, checked:false, score:0, done:0, sum:0, recent:[]};
+const persist = function () { store.set({best:S.best}); };
+const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+const ic = function (n, f) { return '<span class="md-icon' + (f ? ' fill' : '') + '" aria-hidden="true">' + n + '</span>'; };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+const hasSpeech = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+let toastT = null;
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2800);
+}
+function speak(text) {
+  try {
+    if (!hasSpeech) { toast('Este navegador no tiene voz sintética.'); return; }
+    const voices = speechSynthesis.getVoices() || [];
+    const v = voices.find(function (x) { return x.lang && x.lang.toLowerCase().indexOf('de') === 0; });
+    if (voices.length && !v) { toast('No hay una voz en alemán instalada en este dispositivo.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = 0.85; if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { toast('No se pudo reproducir el audio.'); }
+}
+function tbl(head, rows, cls) {
+  return '<div class="scroll"><table class="ptab"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') +
+    '</tr></thead><tbody>' + rows.map(function (r) {
+      return '<tr>' + r.map(function (c, i) { return '<td' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + c + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>';
+}
+const sec = function (title, inner) { return '<section class="md-card outlined sec"><h2 class="t-title-l">' + title + '</h2>' + inner + '</section>'; };
+
+/* ---------- Practicar ---------- */
+function pickPhoto() {
+  const ws = PHOTOS.map(function (p, i) {
+    const b = S.best[p.f]; let w = b === undefined ? 9 : Math.max(1, 8 - b + 1);
+    if (S.recent.indexOf(i) >= 0) w *= 0.01; return w;
+  });
+  let t = ws.reduce(function (a, b) { return a + b; }, 0) * Math.random();
+  for (let i = 0; i < PHOTOS.length; i++) { t -= ws[i]; if (t <= 0) return i; }
+  return PHOTOS.length - 1;
+}
+function openPhoto(i) {
+  S.cur = i; S.sel = {}; S.checked = false; S.score = 0;
+  S.order = shuffle(PHOTOS[i].stm.map(function (_, k) { return k; }));
+  S.recent.push(i); if (S.recent.length > 3) S.recent.shift();
+}
+function check() {
+  const p = PHOTOS[S.cur]; let ok = 0;
+  p.stm.forEach(function (s, k) { if (!!S.sel[k] === !!s[1]) ok++; });
+  S.score = ok; S.checked = true; S.done++; S.sum += ok;
+  if (S.best[p.f] === undefined || ok > S.best[p.f]) S.best[p.f] = ok;
+  persist();
+}
+function stmtHTML(p, k) {
+  const s = p.stm[k], on = !!S.sel[k];
+  if (!S.checked) {
+    return '<button class="stmt" data-stmt="' + k + '" aria-pressed="' + on + '">' + ic(on ? 'check_box' : 'check_box_outline_blank', on) +
+      '<span class="t"><span class="de">' + esc(s[0]) + '</span></span></button>';
+  }
+  const right = on === !!s[1];
+  const label = s[1] ? 'Verdadera' : 'Falsa';
+  const note = s[1] ? esc(s[2]) : esc(s[2]) + ' → ' + esc(s[3]);
+  return '<div class="stmt ' + (right ? 'ok' : 'bad') + '" style="cursor:default">' + ic(right ? 'check_circle' : 'cancel', true) +
+    '<span class="t"><span class="de">' + esc(s[0]) + '</span><span class="note">' + label + (on ? ' · la marcaste' : ' · no la marcaste') + '. ' + note + '</span></span>' +
+    (hasSpeech ? '<button class="md-icon-btn say" data-say="' + esc(s[0]) + '" aria-label="Escuchar">' + ic('volume_up') + '</button>' : '') + '</div>';
+}
+function practiceHTML() {
+  if (S.cur < 0) openPhoto(pickPhoto());
+  const p = PHOTOS[S.cur];
+  const stats = '<div class="stats"><div class="md-card stat"><span class="t-label-m">Fotos</span><b>' + S.done + '</b></div>' +
+    '<div class="md-card stat"><span class="t-label-m">Mejor de esta</span><b>' + (S.best[p.f] === undefined ? '–' : S.best[p.f] + '/8') + '</b></div>' +
+    '<div class="md-card stat"><span class="t-label-m">Promedio</span><b>' + (S.done ? (S.sum / S.done).toFixed(1) : '–') + '</b></div></div>';
+  const trueCount = p.stm.filter(function (s) { return s[1]; }).length;
+  const photo = '<div class="md-card elevated photo-card"><img class="photo" src="img/' + p.f + '" alt="Foto para describir"></div>';
+  let head, foot = '';
+  if (!S.checked) {
+    head = '<p class="t-body-l">Marca <b>todas las frases verdaderas</b> sobre la foto. Puede haber varias.</p>';
+    foot = '<button class="md-btn filled lg block" data-act="check">Comprobar</button>';
+  } else {
+    const perfect = S.score === 8;
+    head = '<div class="md-card res ' + (perfect ? 'c-success' : 'c-primary') + '" role="status"><h3>' + ic(perfect ? 'emoji_events' : 'task_alt', true) + S.score + ' de 8 correctas</h3>' +
+      '<p class="t-body-m">' + (perfect ? '¡Perfecto! Marcaste todas las verdaderas y ninguna falsa.' : 'Revisa las frases en rojo. Había ' + trueCount + ' verdaderas.') + '</p></div>';
+    foot = '<section class="md-card outlined sec"><h2 class="t-title-s">Vocabulario de esta foto</h2><div class="words">' +
+      p.words.map(function (w) { return '<span class="md-chip static"><b>' + esc(w[0]) + '</b>&nbsp;· ' + esc(w[1]) + '</span>'; }).join('') + '</div></section>' +
+      '<button class="md-btn filled lg block has-icon" data-act="next" id="nextbtn">' + ic('arrow_forward') + 'Siguiente foto</button>';
+  }
+  return stats + photo + head + '<div class="stmts" role="group" aria-label="Frases">' + S.order.map(function (k) { return stmtHTML(p, k); }).join('') + '</div>' + foot;
+}
+
+/* ---------- Fotos ---------- */
+function photosHTML() {
+  const tiles = PHOTOS.map(function (p, i) {
+    const b = S.best[p.f];
+    return '<li><button class="tile" data-photo="' + i + '" aria-label="' + esc(p.t) + '"><img src="img/' + p.f + '" alt="" loading="lazy">' +
+      (b === undefined ? '' : '<span class="sc' + (b === 8 ? ' full' : '') + '">' + b + '/8</span>') + '</button></li>';
+  }).join('');
+  return '<p class="t-body-l muted" style="margin:4px 0">Elige una foto para practicarla. La etiqueta muestra tu mejor resultado.</p><ul class="grid">' + tiles + '</ul>';
+}
+
+/* ---------- Frases ---------- */
+function phrasesHTML() {
+  return sec('Cómo empezar',
+    '<p class="formula"><b>Es gibt</b> einen Mann mit einem dunklen Bart.</p>' +
+    '<p class="t-body-m">«Es gibt» (hay) lleva <b>Akkusativ</b>: einen Mann, eine Frau, ein Kind, zwei Kinder.</p>' +
+    '<p class="formula">Auf dem Foto <b>sehe ich</b> eine Frau mit einer Brille.</p>' +
+    '<p class="t-body-m">«Ich sehe» también lleva Akkusativ. «Auf dem Foto» lleva Dativ (¿wo?).</p>') +
+  sec('Dónde está',
+    tbl(['Alemán','Español'], [
+      ['links · rechts','a la izquierda · a la derecha'],['in der Mitte','en el medio'],['vorne · hinten','delante · detrás'],['im Vordergrund','en primer plano'],['im Hintergrund','al fondo'],
+      ['neben · vor · hinter · zwischen','junto a · delante de · detrás de · entre'],['auf · unter · über','sobre · debajo de · por encima de']
+    ], ['b','es']) +
+    '<p class="t-body-m">Estas preposiciones van con Dativ cuando dices dónde está algo: <i>hinter dem Mann, neben der Frau, zwischen den Bäumen</i>.</p>') +
+  sec('Verbos para describir',
+    tbl(['Verbo','Ejemplo'], [
+      ['tragen (llevar puesto)','Der Mann <b>trägt</b> eine blaue Jacke.'],
+      ['haben (tener)','Die Frau <b>hat</b> lange, braune Haare.'],
+      ['mit + Dativ (con)','ein Mann <b>mit einem</b> Bart · eine Frau <b>mit langen</b> Haaren'],
+      ['sitzen · stehen · liegen','Das Kind <b>sitzt</b> auf dem Boden.'],
+      ['schauen · lachen · lesen','Die Frau <b>schaut</b> aus dem Fenster.']
+    ], ['b','']) +
+    '<p class="t-body-m">«tragen» cambia: er <b>trägt</b>, sie <b>trägt</b>, ich trage, wir tragen.</p>') +
+  sec('Adjetivos con color',
+    '<p class="t-body-m">Después de «ein / eine / kein» el adjetivo termina así:</p>' +
+    tbl(['Caso','Masc.','Fem.','Neut.','Plural'], [
+      ['Nominativ','ein rot<b>er</b> Hut','eine rot<b>e</b> Hose','ein rot<b>es</b> Hemd','rot<b>e</b> Schuhe'],
+      ['Akkusativ','einen rot<b>en</b> Hut','eine rot<b>e</b> Hose','ein rot<b>es</b> Hemd','rot<b>e</b> Schuhe'],
+      ['Dativ','mit einem rot<b>en</b> Hut','mit einer rot<b>en</b> Hose','mit einem rot<b>en</b> Hemd','mit rot<b>en</b> Schuhen']
+    ], ['b','','','','']) +
+    '<p class="t-body-m">Con el verbo «tragen» el objeto va en Akkusativ: <i>Er trägt <b>einen</b> blau<b>en</b> Pullover.</i> En Dativ plural el sustantivo añade -n: <i>mit lang<b>en</b> Haar<b>en</b></i>.</p>') +
+  sec('Vocabulario útil',
+    tbl(['Colores','Pelo y cara','Ropa'], [
+      ['rot (rojo)<br>blau (azul)<br>grün (verde)<br>gelb (amarillo)<br>schwarz (negro)<br>weiß (blanco)<br>grau (gris)<br>braun (café)<br>rosa (rosado)<br>lila (morado)<br>hell · dunkel (claro · oscuro)',
+       'lang · kurz (largo · corto)<br>lockig · glatt (rizado · liso)<br>blond (rubio)<br>der Bart (la barba)<br>die Brille (las gafas)<br>die Locken (los rizos)<br>der Pferdeschwanz (la cola de caballo)',
+       'das Kleid (el vestido)<br>die Hose (el pantalón)<br>das Hemd (la camisa)<br>das T-Shirt (la camiseta)<br>der Pullover (el suéter)<br>die Jacke (la chaqueta)<br>die Schuhe (los zapatos)<br>der Hut (el sombrero)<br>die Mütze (el gorro)']
+    ], ['wrap','wrap','wrap']).replace(/class="wrap"/g, 'style="vertical-align:top;white-space:normal"'));
+}
+
+/* ---------- Navegación y eventos ---------- */
+function render() {
+  if (S.tab === 'practice') view.innerHTML = practiceHTML();
+  else if (S.tab === 'photos') view.innerHTML = photosHTML();
+  else view.innerHTML = phrasesHTML();
+}
+function setTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.md-nav-item').forEach(function (b) {
+    const on = b.dataset.tab === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+  });
+  render();
+}
+document.querySelector('.md-nav').addEventListener('click', function (e) {
+  const b = e.target.closest('.md-nav-item'); if (b) { setTab(b.dataset.tab); window.scrollTo(0, 0); }
+});
+view.addEventListener('click', function (e) {
+  const say = e.target.closest('[data-say]');
+  if (say) { speak(say.dataset.say); return; }
+  const st = e.target.closest('[data-stmt]');
+  if (st && !S.checked) { const k = st.dataset.stmt; S.sel[k] = !S.sel[k]; render(); const again = view.querySelector('[data-stmt="' + k + '"]'); if (again) again.focus({preventScroll:true}); return; }
+  const ph = e.target.closest('[data-photo]');
+  if (ph) { openPhoto(parseInt(ph.dataset.photo, 10)); setTab('practice'); window.scrollTo(0, 0); return; }
+  const act = e.target.closest('[data-act]');
+  if (!act) return;
+  if (act.dataset.act === 'check') { check(); render(); const r = view.querySelector('.res'); if (r) r.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+  else if (act.dataset.act === 'next') { openPhoto(pickPhoto()); render(); window.scrollTo(0, 0); }
+});
+if (hasSpeech) { try { speechSynthesis.getVoices(); } catch (e) {} }
+setTab('practice');
+})();
+</script>
+</body>
+</html>
